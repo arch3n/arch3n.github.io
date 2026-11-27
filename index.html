@@ -1,192 +1,258 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A QUEDA</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/ico" href="imgs/butterfly.ico?v=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live: Informática básica do zero</title>
+<meta name="description" content="Live de 4 horas para aprender o básico de computador, e-mail, Word e Excel, com exercícios práticos.">
+<meta property="og:title" content="Live: Informática básica do zero">
+<meta property="og:description" content="4 horas ao vivo: sistema operacional, e-mail, Word e Excel.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#12263A; --bg-deep:#0D1B2A; --line:#3A5573;
+  --text:#F4F1EA; --muted:#C9D4E0; --accent:#F5B83D; --ink:#12263A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:400 18px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* Hero */
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;
+  font-size:.95rem;padding:6px 16px;border-radius:999px;margin:0 0 28px}
+h1{margin:0 0 20px;font-size:clamp(2.6rem,7.5vw,5.5rem);line-height:1.02;font-weight:700;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.lead{margin:0 0 12px;max-width:34em;font-size:1.25rem;color:var(--muted)}
+.when{margin:0 0 48px;font-weight:500;font-size:1.1rem}
+
+/* Countdown */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);margin:0 0 20px}
+.unit{padding:20px 0 16px 20px;border-left:1px solid var(--line)}
+.unit:first-child{border-left:0;padding-left:0}
+.num{display:block;font-size:clamp(2.6rem,10vw,6.5rem);line-height:1;font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.lab{display:block;margin-top:8px;color:var(--muted);font-size:1rem}
+.status{margin:0;font-size:1.6rem;font-weight:700;padding:28px 0}
+.status[hidden],.countdown[hidden]{display:none}
+
+/* Link box */
+.access{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-block;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;
+  padding:16px 28px;border-radius:10px;border:2px solid var(--accent);
+  background:var(--accent);color:var(--ink)}
+.btn:hover{background:#FFC95A;border-color:#FFC95A}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);background:transparent}
+.btn[hidden]{display:none}
+.note{margin:0;color:var(--muted)}
+.cal{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* Sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+.sub{margin:0 0 32px;color:var(--muted);max-width:36em}
+.row{display:grid;grid-template-columns:9.5rem 1fr;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .t{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.row h3{margin:0 0 4px;font-size:1.3rem}
+.row p{margin:0;color:var(--muted)}
+.row.pause h3{font-weight:500;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols h2{font-size:1.6rem}
+.cols p,.cols li{color:var(--muted)}
+.cols ul{padding-left:1.1em;margin:0}
+.cols li{margin:6px 0}
+footer{padding:40px 0 56px;color:var(--muted);font-size:.95rem}
+
+@media (max-width:720px){
+  body{font-size:17px}
+  .hero{padding-top:48px}
+  .unit{padding-left:12px}
+  .row{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr;gap:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-<!-- MAIN CONTENT (HIDDEN UNTIL CONFIRMED) -->
+<header class="hero">
+  <div class="wrap">
+    <p class="badge">Ao vivo, 4 horas</p>
+    <h1>Informática <span>básica do zero</span></h1>
+    <p class="lead">Aprenda a usar o computador no dia a dia: sistema operacional, e-mail, Word e Excel, com exercícios práticos do começo ao fim.</p>
+    <p class="when" id="when"></p>
+
+    <div class="countdown" id="countdown" role="timer" aria-label="Contagem regressiva para a live">
+      <div class="unit"><span class="num" id="d">--</span><span class="lab">dias</span></div>
+      <div class="unit"><span class="num" id="h">--</span><span class="lab">horas</span></div>
+      <div class="unit"><span class="num" id="m">--</span><span class="lab">minutos</span></div>
+      <div class="unit"><span class="num" id="s">--</span><span class="lab">segundos</span></div>
+    </div>
+    <p class="status" id="status" hidden></p>
+
+    <div class="access">
+      <a class="btn" id="liveBtn" href="#" target="_blank" rel="noopener" hidden>Entrar na live</a>
+      <a class="btn" id="replayBtn" href="#" target="_blank" rel="noopener" hidden>Assistir à gravação</a>
+      <p class="note" id="accessNote"></p>
+    </div>
+
+    <div class="cal">
+      <button class="btn ghost" id="icsBtn" type="button">Baixar para o calendário (.ics)</button>
+      <a class="btn ghost" id="gcalBtn" href="#" target="_blank" rel="noopener">Adicionar ao Google Agenda</a>
+    </div>
+  </div>
+</header>
+
 <main>
-<div class="glitch-box-center">
-  <!-- Remove "has-border" to turn the border off -->
-  <img src="imgs/acata.png" alt="Glitch Image" class="img-flicker has-border">
-</div>
+  <section id="programacao">
+    <div class="wrap">
+      <h2>Programação</h2>
+      <p class="sub">Cada bloco termina com um exercício curto para você praticar junto. Os horários são de Brasília.</p>
+      <div id="schedule"></div>
+    </div>
+  </section>
+
+  <section id="detalhes">
+    <div class="wrap cols">
+      <div>
+        <h2>Para quem é</h2>
+        <p>Para quem está começando e quer perder o medo do computador: estudantes, pessoas que vão entrar no mercado de trabalho e quem precisa de Word, Excel e e-mail no dia a dia. Não precisa de conhecimento prévio.</p>
+      </div>
+      <div>
+        <h2>O que levar</h2>
+        <ul>
+          <li>Um computador com Word e Excel (ou equivalentes gratuitos).</li>
+          <li>Uma conta de e-mail para praticar.</li>
+          <li>Os arquivos de apoio, para acompanhar os exercícios.</li>
+        </ul>
+        <p style="margin-top:16px"><a id="filesLink" href="#" hidden target="_blank" rel="noopener">Baixar arquivos de apoio</a><span id="filesNote">Os arquivos de apoio serão disponibilizados aqui antes da live.</span></p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">Dúvidas? Fale com o organizador pelo canal por onde você recebeu este link.</div>
+</footer>
+
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-    let audioCtx = null;
+/* ===== CONFIGURAÇÃO: edite só esta parte ===== */
+const CONFIG = {
+  titulo: "Live: Informática básica do zero",
+  // Data e hora de início, com fuso de Brasília (-03:00). TROQUE pela data real.
+  inicio: "2026-11-29T14:00:00-03:00",
+  duracaoMinutos: 240,
+  linkLive: "",        // cole aqui o link da transmissão quando tiver
+  linkGravacao: "",    // cole aqui o link da gravação depois da live
+  linkArquivos: ""     // cole aqui o link dos arquivos de apoio
+};
 
-    // --- 1. WEB AUDIO SYNTHESIZER ---
-    function initAudio() {
-        if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-    }
+const PROGRAMACAO = [
+  { min: 10, nome: "Abertura", desc: "Combinados, agenda e arquivos de apoio." },
+  { min: 40, nome: "Sistema operacional", desc: "Janelas, pastas, arquivos, atalhos e configurações essenciais." },
+  { min: 40, nome: "E-mail", desc: "Enviar, responder, anexar, organizar e evitar golpes." },
+  { min: 10, nome: "Pausa", desc: "", pausa: true },
+  { min: 55, nome: "Word", desc: "Digitar, formatar, estilos, tabelas, imagens e exportar em PDF." },
+  { min: 70, nome: "Excel", desc: "Planilhas, fórmulas, ordenar, filtrar e criar gráficos." },
+  { min: 15, nome: "Encerramento e dúvidas", desc: "Resumo, perguntas e próximos passos." }
+];
+/* ============================================= */
 
-    // Heavy Mechanical Typewriter Key Press
-    function playTypeKey(volume = 1.0) {
-        if (!audioCtx) initAudio();
+const start = new Date(CONFIG.inicio);
+const end = new Date(start.getTime() + CONFIG.duracaoMinutos * 60000);
+const $ = id => document.getElementById(id);
+const fmtHora = d => new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(d);
 
-        const now = audioCtx.currentTime;
-        const pitchVariance = (Math.random() - 0.5) * 80;
+// Data legível
+$("when").textContent = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "full", timeStyle: "short", timeZone: "America/Sao_Paulo"
+}).format(start) + " (horário de Brasília)";
 
-        // DULL MECHANICAL CLACK (Filtered Noise Burst)
-        const bufferSize = audioCtx.sampleRate * 0.05;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-            data[i] = Math.random() * 2 - 1;
-        }
+// Programação com horários reais
+(function renderSchedule() {
+  let t = start.getTime();
+  $("schedule").innerHTML = PROGRAMACAO.map(item => {
+    const a = new Date(t), b = new Date(t + item.min * 60000);
+    t = b.getTime();
+    return `<div class="row${item.pausa ? " pause" : ""}">
+      <div class="t">${fmtHora(a)} às ${fmtHora(b)}</div>
+      <div><h3>${item.nome}</h3>${item.desc ? `<p>${item.desc}</p>` : ""}</div>
+    </div>`;
+  }).join("");
+})();
 
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
+// Arquivos de apoio
+if (CONFIG.linkArquivos) {
+  $("filesLink").href = CONFIG.linkArquivos;
+  $("filesLink").hidden = false;
+  $("filesNote").hidden = true;
+}
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(800 + pitchVariance, now); 
-
-        const noiseGain = audioCtx.createGain();
-        noiseGain.gain.setValueAtTime(0.25 * volume, now);
-        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-        noise.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(audioCtx.destination);
-
-        noise.start(now);
-        noise.stop(now + 0.04);
-
-        // HEAVY BOTTOM-OUT THUD
-        const thudOsc = audioCtx.createOscillator();
-        const thudGain = audioCtx.createGain();
-        thudOsc.type = 'triangle';
-        thudOsc.frequency.setValueAtTime(85 + (Math.random() * 15), now);
-        thudOsc.frequency.exponentialRampToValueAtTime(20, now + 0.07);
-
-        thudGain.gain.setValueAtTime(0.3 * volume, now);
-        thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-
-        thudOsc.connect(thudGain);
-        thudGain.connect(audioCtx.destination);
-
-        thudOsc.start(now);
-        thudOsc.stop(now + 0.07);
-    }
-
-    // --- 2. INTERACTIVE WORD HOVER TRIGGERS & AMBIENT FLICKER ---
-    function setupContentInteractions() {
-        // Ambient Random Letter Flicker
-        const textContainers = document.querySelectorAll("#fic-content p, #fic-content h1");
-
-        textContainers.forEach(container => {
-            const processNode = (node) => {
-                if (node.nodeType === Node.TEXT_NODE) {
-                    const text = node.textContent;
-                    const fragment = document.createDocumentFragment();
-
-                    for (let char of text) {
-                        const span = document.createElement("span");
-                        span.textContent = char;
-
-                        if (char.trim() !== "" && Math.random() < 0.03) {
-                            span.classList.add("flicker");
-                            span.style.animationDelay = `${(Math.random() * 5).toFixed(2)}s`;
-                        }
-                        fragment.appendChild(span);
-                    }
-                    node.parentNode.replaceChild(fragment, node);
-                } else if (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains("word-glitch")) {
-                    Array.from(node.childNodes).forEach(processNode);
-                }
-            };
-
-            Array.from(container.childNodes).forEach(processNode);
-        });
-
-        // Interactive Word: Backspace -> Pause -> Type Reveal (No Final Sound)
-        const glitchWords = document.querySelectorAll(".word-glitch");
-
-        glitchWords.forEach(word => {
-            word.style.animationDelay = `${(Math.random() * 3).toFixed(2)}s`;
-            const altText = word.getAttribute("data-alt");
-
-            word.addEventListener("mouseenter", () => {
-                if (!word.classList.contains("revealed") && !word.classList.contains("typing")) {
-                    word.classList.add("typing");
-
-                    let originalText = word.textContent;
-                    let deleteIndex = originalText.length;
-                    const deleteSpeed = 70; 
-
-                    // PHASE 1: Backspace characters
-                    const deleteInterval = setInterval(() => {
-                        if (deleteIndex > 0) {
-                            deleteIndex--;
-                            word.textContent = originalText.substring(0, deleteIndex);
-                            playTypeKey(1.0);
-                        } else {
-                            clearInterval(deleteInterval);
-
-                            // PHASE 2: Deliberate Pause (350ms)
-                            setTimeout(() => {
-                                let typeIndex = 0;
-                                const typeSpeed = 110; 
-
-                                // PHASE 3: Type replacement word
-                                const typeInterval = setInterval(() => {
-                                    if (typeIndex < altText.length) {
-                                        typeIndex++;
-                                        word.textContent = altText.substring(0, typeIndex);
-                                        playTypeKey(1.0);
-                                    } else {
-                                        clearInterval(typeInterval);
-                                        word.classList.remove("typing");
-                                        word.classList.add("revealed");
-                                        // Silent completion (No sound effect triggered here)
-                                    }
-                                }, typeSpeed);
-
-                            }, 350);
-                        }
-                    }, deleteSpeed);
-                }
-            });
-        });
-    }
-
-    // --- 3. CONFIRM BUTTON LISTENER ---
-    const confirmBtn = document.getElementById("confirm-user-btn");
-    const confirmContainer = document.getElementById("confirm-container");
-    const mainContent = document.getElementById("fic-content");
-
-    if (confirmBtn) {
-        confirmBtn.addEventListener("click", () => {
-            initAudio(); 
-            
-            confirmContainer.style.display = "none";
-            
-            mainContent.style.display = "block";
-            mainContent.style.opacity = "0";
-            mainContent.style.transition = "opacity 0.4s ease-in";
-            
-            requestAnimationFrame(() => {
-                mainContent.style.opacity = "1";
-            });
-
-            setupContentInteractions();
-        });
-    }
-
-    // Fallback: Audio context trigger on generic page click
-    document.addEventListener("click", initAudio, { once: true });
+// Calendário
+const toICS = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+$("gcalBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent(CONFIG.titulo) +
+  "&dates=" + toICS(start) + "/" + toICS(end) +
+  "&details=" + encodeURIComponent("Live de 4 horas. Detalhes: " + location.href);
+$("icsBtn").addEventListener("click", () => {
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Live//PT-BR", "BEGIN:VEVENT",
+    "UID:" + toICS(start) + "@live", "DTSTAMP:" + toICS(new Date()),
+    "DTSTART:" + toICS(start), "DTEND:" + toICS(end),
+    "SUMMARY:" + CONFIG.titulo, "DESCRIPTION:Detalhes: " + location.href,
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "live-informatica-basica.ics";
+  a.click();
+  URL.revokeObjectURL(a.href);
 });
+
+// Contagem regressiva e estados
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  const now = Date.now();
+  const before = now < start.getTime();
+  const during = !before && now < end.getTime();
+  const after = !before && !during;
+
+  $("countdown").hidden = !before;
+  $("status").hidden = before;
+  $("liveBtn").hidden = !(CONFIG.linkLive && !after);
+  $("replayBtn").hidden = !(after && CONFIG.linkGravacao);
+  if (CONFIG.linkLive) $("liveBtn").href = CONFIG.linkLive;
+  if (CONFIG.linkGravacao) $("replayBtn").href = CONFIG.linkGravacao;
+
+  if (before) {
+    let diff = Math.floor((start.getTime() - now) / 1000);
+    const d = Math.floor(diff / 86400); diff %= 86400;
+    const h = Math.floor(diff / 3600); diff %= 3600;
+    const m = Math.floor(diff / 60);
+    $("d").textContent = pad(d); $("h").textContent = pad(h);
+    $("m").textContent = pad(m); $("s").textContent = pad(diff % 60);
+    $("accessNote").textContent = CONFIG.linkLive
+      ? "O link já está disponível. Volte aqui no horário da live."
+      : "O link da live será publicado aqui perto do horário de início.";
+  } else if (during) {
+    $("status").textContent = "A live está acontecendo agora.";
+    $("accessNote").textContent = CONFIG.linkLive ? "" : "O link será publicado aqui em instantes. Atualize a página.";
+  } else {
+    $("status").textContent = "A live terminou. Obrigado por participar!";
+    $("accessNote").textContent = CONFIG.linkGravacao ? "" : "A gravação será publicada aqui.";
+  }
+}
+tick();
+setInterval(tick, 1000);
 </script>
 </body>
 </html>
