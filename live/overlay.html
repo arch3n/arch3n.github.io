@@ -35,27 +35,13 @@ h1 span{color:var(--accent)}
 .qr{width:200px;height:200px;border-radius:16px;background:#fff;flex:none}
 .qr.lg{width:260px;height:260px}
 
-/* Cena de tela: moldura com recortes para captura e webcam */
+/* Cena de tela: moldura com recorte grande para a captura */
 .frame{position:absolute;left:0;top:0}
-.topbar{position:absolute;left:40px;top:20px;right:40px;height:64px;display:flex;align-items:center;gap:22px}
+.topbar{position:absolute;left:89px;right:89px;top:10px;height:62px;display:flex;align-items:center;gap:20px}
 .topbar .badge{font-size:26px;padding:8px 24px}
-.topbar .t{font-size:34px;font-weight:700}
+.topbar .agora{font-size:32px;color:var(--muted)}
+.topbar .mod{font-size:44px;font-weight:700;color:var(--accent)}
 .topbar .url{margin-left:auto;font-size:28px;color:var(--muted)}
-.agenda{position:absolute;left:1520px;top:100px;width:360px;height:810px;border:2px solid var(--line);
-  border-radius:14px;padding:22px 20px;display:flex;flex-direction:column}
-.agenda h3{margin:0 0 14px;font-size:26px;font-weight:500;color:var(--muted)}
-.agenda .it{display:flex;align-items:center;gap:16px;height:104px;padding:0 16px;border-radius:10px;
-  font-size:30px;font-weight:500;color:var(--muted)}
-.agenda .it b{font-size:30px;color:var(--accent)}
-.agenda .it.on{background:var(--accent);color:var(--ink);font-weight:700}
-.agenda .it.on b{color:var(--ink)}
-.agenda .nota{margin-top:auto;font-size:25px;line-height:1.3;color:var(--muted)}
-.lower{position:absolute;left:40px;top:930px;width:1840px;height:120px;border-top:2px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center;padding-top:6px}
-.lower .k{display:block;font-size:24px;color:var(--muted);margin-bottom:6px}
-.lower .v{display:block;font-size:52px;font-weight:700}
-.lower .r{text-align:right}
-.lower .r .v{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -104,25 +90,17 @@ h1 span{color:var(--accent)}
       <defs>
         <mask id="m">
           <rect width="1920" height="1080" fill="#fff"/>
-          <rect x="40" y="100" width="1440" height="810" rx="14" fill="#000"/>
+          <rect x="89" y="80" width="1742" height="980" rx="14" fill="#000"/>
         </mask>
       </defs>
       <rect width="1920" height="1080" fill="#12263A" mask="url(#m)"/>
-      <rect x="41" y="101" width="1438" height="808" rx="14" fill="none" stroke="#3A5573" stroke-width="2"/>
+      <rect x="90" y="81" width="1740" height="978" rx="14" fill="none" stroke="#3A5573" stroke-width="2"/>
     </svg>
     <div class="topbar">
       <span class="badge">AO VIVO</span>
-      <span class="t">Informática básica do zero</span>
+      <span class="agora">Agora:</span>
+      <span class="mod" id="modulo"></span>
       <span class="url">arch3n.github.io/live</span>
-    </div>
-    <div class="agenda">
-      <h3>Programação</h3>
-      <div id="agenda"></div>
-      <p class="nota">Dúvidas? Escreva no chat que a gente responde.</p>
-    </div>
-    <div class="lower">
-      <div><span class="k">Apresentando agora</span><span class="v" id="nome">Seu nome</span></div>
-      <div class="r"><span class="k">Módulo</span><span class="v" id="modulo"></span></div>
     </div>
   </section>
 
@@ -135,7 +113,7 @@ const MODULOS = ["Sistema operacional", "E-mail", "Word", "Excel"];
 /* Parâmetros: ?cena=espera|pausa|fim|tela
    espera: &inicio=2026-11-29T19:00:00-03:00
    pausa : &min=10   ou   &ate=2026-11-29T21:00:00-03:00
-   tela  : &nome=Seu%20Nome&modulo=1  (1 a 4)               */
+   tela  : &modulo=1  (1 a 4)      */
 const q = new URLSearchParams(location.search);
 const cena = q.get("cena") || "espera";
 const $ = s => document.querySelector(s);
@@ -158,10 +136,7 @@ addEventListener("resize", fit); fit();
 // Cena de tela: nome, módulo ativo e programação
 if (cena === "tela") {
   const mod = Math.min(4, Math.max(1, parseInt(q.get("modulo") || "1", 10) || 1));
-  $("#nome").textContent = q.get("nome") || "Seu nome";
   $("#modulo").textContent = MODULOS[mod - 1];
-  $("#agenda").innerHTML = MODULOS.map((n, i) =>
-    '<div class="it' + (i + 1 === mod ? " on" : "") + '"><b>' + pad(i + 1) + "</b>" + n + "</div>").join("");
 }
 
 // Contagem regressiva (espera e pausa)
